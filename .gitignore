@@ -1,0 +1,17 @@
+# Python
+backend/venv/
+backend/__pycache__/
+*.pyc
+
+# Environment Variables
+.env
+
+# Flutter
+**/.dart_tool/
+**/build/
+
+# VS Code
+.vscode/
+
+# Mac
+.DS_Store
