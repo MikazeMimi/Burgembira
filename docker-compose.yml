@@ -1,0 +1,42 @@
+services:
+
+  db:
+    image: postgres:17
+
+    container_name: burgembira_db
+
+    environment:
+      POSTGRES_DB: "burgembira"
+      POSTGRES_USER: "syahmi"
+      POSTGRES_PASSWORD: "041024"
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./backend/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U syahmi -d burgembira"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+
+    container_name: burgembira_api
+
+    environment:
+      DATABASE_URL: "postgresql://syahmi:041024@db:5432/burgembira"
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
