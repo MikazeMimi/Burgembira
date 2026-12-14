@@ -34,5 +34,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Verify FastAPI Import
+        env:
+          DATABASE_URL: postgresql://test:test@localhost:5432/testdb
         run: |
           python -c "from app.main import app; print('FastAPI OK')"
