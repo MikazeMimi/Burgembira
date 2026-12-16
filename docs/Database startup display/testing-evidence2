@@ -1,0 +1,27 @@
+## Database Startup Delay
+
+### Objective
+
+Verify that the backend waits for PostgreSQL to become available before starting.
+
+### Configuration
+
+Docker Compose uses:
+
+- PostgreSQL healthcheck
+- `depends_on` with `service_healthy`
+
+### Result
+
+The PostgreSQL container reached a healthy state before the FastAPI container started successfully.
+
+### Evidence
+
+Docker Compose logs show:
+
+- Container `burgembira_db` reported Healthy
+- FastAPI startup occurred afterwards
+
+### Status
+
+✅ Verified
